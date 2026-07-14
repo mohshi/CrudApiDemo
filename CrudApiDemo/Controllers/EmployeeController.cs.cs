@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using CrudApiDemo.Models;
+using CrudApiDemo.Interfaces;
+using System.Threading.Tasks;
 
 namespace CrudApiDemo.Controllers
 {
@@ -7,34 +9,24 @@ namespace CrudApiDemo.Controllers
     [Route("api/[controller]")]
     public class EmployeeController : ControllerBase
     {
-        private static List<Employee> employees = new()
+        private readonly IEmployeeService _employeeService;
+
+        public EmployeeController(IEmployeeService employeeService)
         {
-            new Employee
-            {
-                Id = 1,
-                Name = "Mohseen",
-                Department = ".NET",
-                Salary = 80000
-            },
-            new Employee
-            {
-                Id = 2,
-                Name = "John",
-                Department = "Angular",
-                Salary = 70000
-            }
-        };
+            _employeeService = employeeService;
+        }
 
         [HttpGet]
-        public IActionResult GetAll()
+        public async Task<IActionResult> GetAll()
         {
-            return Ok(employees);
+            var result = await _employeeService.GetAllAsync();
+            return Ok(result);
         }
 
         [HttpGet("{id}")]
-        public IActionResult GetById(int id)
+        public async Task<IActionResult> GetById(int id)
         {
-            var employee = employees.FirstOrDefault(x => x.Id == id);
+            var employee = await _employeeService.GetByIdAsync(id);
 
             if (employee == null)
                 return NotFound();
@@ -43,37 +35,30 @@ namespace CrudApiDemo.Controllers
         }
 
         [HttpPost]
-        public IActionResult Create(Employee employee)
+        public async Task<IActionResult> Create(Employee employee)
         {
-            employees.Add(employee);
-
-            return Ok(employee);
+            var created = await _employeeService.CreateAsync(employee);
+            return Ok(created);
         }
 
         [HttpPut("{id}")]
-        public IActionResult Update(int id, Employee updatedEmployee)
+        public async Task<IActionResult> Update(int id, Employee updatedEmployee)
         {
-            var employee = employees.FirstOrDefault(x => x.Id == id);
+            var employee = await _employeeService.UpdateAsync(id, updatedEmployee);
 
             if (employee == null)
                 return NotFound();
-
-            employee.Name = updatedEmployee.Name;
-            employee.Department = updatedEmployee.Department;
-            employee.Salary = updatedEmployee.Salary;
 
             return Ok(employee);
         }
 
         [HttpDelete("{id}")]
-        public IActionResult Delete(int id)
+        public async Task<IActionResult> Delete(int id)
         {
-            var employee = employees.FirstOrDefault(x => x.Id == id);
+            var deleted = await _employeeService.DeleteAsync(id);
 
-            if (employee == null)
+            if (!deleted)
                 return NotFound();
-
-            employees.Remove(employee);
 
             return Ok("Employee deleted successfully.");
         }
