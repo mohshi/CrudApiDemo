@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "htkEXeJ9tfo=",
+  "dgSpecHash": "UeafdDKKDb8=",
   "success": true,
-  "projectFilePath": "C:\\Users\\mohse\\source\\repos\\CrudApiDemo\\CrudApiDemo\\CrudApiDemo.csproj",
+  "projectFilePath": "C:\\Users\\mohse\\source\\repos\\TestCrud\\CrudApiDemo\\CrudApiDemo\\CrudApiDemo.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\mohse\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.9\\microsoft.aspnetcore.openapi.10.0.9.nupkg.sha512",
     "C:\\Users\\mohse\\.nuget\\packages\\microsoft.extensions.apidescription.server\\10.0.0\\microsoft.extensions.apidescription.server.10.0.0.nupkg.sha512",

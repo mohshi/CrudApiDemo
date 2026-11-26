@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CrudApiDemo")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a2fd71f383aaaaae7828bff42155565ebaa47957")]
 [assembly: System.Reflection.AssemblyProductAttribute("CrudApiDemo")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CrudApiDemo")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
